@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simple CRM</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Lead CRM</h1>
+      <p>Manage leads from your website contact forms.</p>
+      <button id="logoutBtn" class="ghost" hidden>Logout</button>
+    </header>
+
+    <main>
+      <section id="loginPanel" class="card">
+        <h2>Admin Access</h2>
+        <form id="loginForm">
+          <label>
+            Username
+            <input id="username" name="username" required />
+          </label>
+          <label>
+            Password
+            <input id="password" name="password" type="password" required />
+          </label>
+          <button type="submit">Login</button>
+        </form>
+        <p class="hint">Default credentials: admin / ChangeMe123!</p>
+      </section>
+
+      <section id="appPanel" hidden>
+        <div class="grid two-col">
+          <section class="card">
+            <h2>Add a Lead</h2>
+            <form id="leadForm">
+              <label>
+                Name
+                <input name="name" required />
+              </label>
+              <label>
+                Email
+                <input name="email" type="email" required />
+              </label>
+              <label>
+                Source
+                <input name="source" required placeholder="Website form, referral, social" />
+              </label>
+              <label>
+                Status
+                <select name="status">
+                  <option value="new">New</option>
+                  <option value="contacted">Contacted</option>
+                  <option value="converted">Converted</option>
+                </select>
+              </label>
+              <label>
+                Initial note
+                <textarea name="notes" rows="3"></textarea>
+              </label>
+              <button type="submit">Save Lead</button>
+            </form>
+          </section>
+
+          <section class="card">
+            <h2>Lead Summary</h2>
+            <div id="stats" class="stats"></div>
+          </section>
+        </div>
+
+        <section class="card">
+          <h2>Leads</h2>
+          <div id="leadList"></div>
+        </section>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
